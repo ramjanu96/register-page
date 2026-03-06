@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>E‑commerce • secure login + responsive</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f2f0fe 0%, #e1d9f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* main card – modern e‑commerce panel */
+        .login-container {
+            max-width: 1080px;
+            width: 100%;
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 35px 68px rgba(0, 0, 0, 0.15), 0 0 0 1px #ffffff80 inset, 0 0 0 2px #00000010;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            transition: all 0.2s;
+        }
+
+        /* left side – info / branding */
+        .info-panel {
+            background: #1b2b4f;
+            background-image: radial-gradient(circle at 20% 30%, #2d4070, #0f1a30);
+            padding: 2.8rem 2.2rem;
+            color: #f0eff9;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 0 2.8rem 2.8rem 0;
+            box-shadow: inset -2px 0 0 #ffffff30;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-header i {
+            font-size: 2.6rem;
+            color: #ffd966;
+            filter: drop-shadow(0 4px 8px #00000040);
+        }
+
+        .info-header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #fff6e6;
+        }
+
+        .info-badge {
+            background: #ffffff18;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-size: 1rem;
+            border: 1px solid #ffffff50;
+            backdrop-filter: blur(4px);
+            width: fit-content;
+            margin-bottom: 2rem;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            width: 2.6rem;
+            color: #ffbc6e;
+        }
+
+        .feature-item p {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #f0e6ff;
+            line-height: 1.5;
+        }
+
+        .feature-item strong {
+            color: #ffe094;
+            font-weight: 600;
+        }
+
+        .testimonial {
+            background: #15243bb0;
+            border-radius: 2rem;
+            padding: 1.6rem 1.6rem;
+            border: 1px solid #b6a7ff60;
+            margin-top: 1.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .testimonial i {
+            color: #cdbaff;
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin: 0.6rem 0 0.8rem;
+            line-height: 1.5;
+            color: #f2e9ff;
+        }
+
+        .info-footer {
+            font-size: 0.95rem;
+            display: flex;
+            gap: 1.6rem;
+            color: #b6c0e0;
+            margin-top: 2rem;
+            border-top: 1px solid #8690bb60;
+            padding-top: 1.8rem;
+        }
+
+        /* right side – login form */
+        .login-panel {
+            padding: 2.5rem 2.2rem;
+            background: #ffffff;
+            border-radius: 2.8rem 0 0 2.8rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-area i {
+            font-size: 2.3rem;
+            color: #1f3a6b;
+        }
+
+        .logo-area span {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #111c34;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header {
+            margin-bottom: 1.6rem;
+        }
+
+        .login-header h3 {
+            font-size: 1.9rem;
+            font-weight: 650;
+            color: #121f3f;
+        }
+
+        .login-header p {
+            color: #5f6b88;
+            margin-top: 0.2rem;
+            font-size: 1rem;
+        }
+
+        /* form groups */
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: #1d2b46;
+            margin-bottom: 0.3rem;
+            font-size: 0.98rem;
+        }
+
+        .input-group label i {
+            color: #4a66ac;
+            width: 1.4rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f6f8ff;
+            border-radius: 60px;
+            border: 2px solid #cdd9ff;
+            padding: 0.1rem 1.2rem;
+            transition: 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #5d7ad5;
+            box-shadow: 0 0 0 4px #b3c2ff70;
+        }
+
+        .input-wrapper i {
+            color: #3955a4;
+            font-size: 1.2rem;
+            width: 2rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.75rem 0.2rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #909ec0;
+        }
+
+        .show-password {
+            cursor: pointer;
+            color: #526bb2;
+            font-size: 1.3rem;
+            padding: 0 0.4rem;
+        }
+
+        .show-password:hover {
+            color: #172c5e;
+        }
+
+        .password-info {
+            background: #f0f3fe;
+            border-radius: 1.4rem;
+            padding: 1rem 1.2rem;
+            margin: 0.6rem 0 1rem;
+            border: 1px dashed #778dcd;
+        }
+
+        .password-info p {
+            font-weight: 600;
+            color: #1a2745;
+            margin-bottom: 0.5rem;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .password-info ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+        }
+
+        .password-info li {
+            font-size: 0.92rem;
+            color: #20315b;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .password-info li i {
+            font-size: 0.9rem;
+        }
+
+        .btn-login {
+            background: #1f2f5e;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 60px;
+            box-shadow: 0 8px 0 #0c142b, 0 4px 18px #14224480;
+            transition: 0.08s linear;
+            cursor: pointer;
+            border: 1px solid #9bb2ff;
+            letter-spacing: 0.5px;
+            margin: 0.8rem 0 1.2rem;
+        }
+
+        .btn-login:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0c142b, 0 6px 18px #1e3162;
+        }
+
+        .btn-login i {
+            margin-right: 0.5rem;
+        }
+
+        .extra-links {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #3e4c77;
+        }
+
+        .extra-links a {
+            text-decoration: none;
+            color: #23409c;
+            font-weight: 500;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+        .member-signup {
+            text-align: center;
+            margin-top: 0.8rem;
+            color: #31456b;
+        }
+
+        .member-signup a {
+            font-weight: 600;
+            color: #15294b;
+        }
+
+        #errorMsg {
+            color: #c53b3b;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            padding-left: 0.5rem;
+        }
+
+        hr {
+            border: 0.5px solid #dfe4f0;
+            margin: 0.8rem 0;
+        }
+
+        /* ========== MEDIA QUERIES – MOBILE & TABLET VIEW ========== */
+        @media screen and (max-width: 900px) {
+            .login-container {
+                grid-template-columns: 1fr;    /* stack panels */
+                border-radius: 2rem;
+                max-width: 550px;               /* comfortable reading width */
+            }
+
+            /* left panel becomes header-like on top */
+            .info-panel {
+                border-radius: 2rem 2rem 0 0;
+                padding: 1.8rem 1.5rem;
+                order: 1;                       /* show first */
+            }
+
+            .login-panel {
+                border-radius: 0 0 2rem 2rem;
+                padding: 2rem 1.5rem;
+                order: 2;
+            }
+
+            .info-header h2 {
+                font-size: 2rem;
+            }
+
+            .feature-grid {
+                gap: 1.2rem;
+                margin: 1.2rem 0;
+            }
+
+            .feature-item p {
+                font-size: 1rem;
+            }
+
+            .testimonial {
+                padding: 1.2rem;
+                margin-top: 1rem;
+            }
+
+            .info-footer {
+                margin-top: 1.2rem;
+                padding-top: 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .login-container {
+                border-radius: 1.5rem;
+            }
+
+            .info-panel {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .login-panel {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .info-header i {
+                font-size: 2.2rem;
+            }
+
+            .info-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .info-badge {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .feature-item {
+                gap: 0.8rem;
+            }
+
+            .feature-item i {
+                font-size: 1.8rem;
+                width: 2.2rem;
+            }
+
+            .feature-item p {
+                font-size: 0.95rem;
+            }
+
+            .testimonial p {
+                font-size: 0.95rem;
+            }
+
+            .info-footer {
+                font-size: 0.85rem;
+                gap: 0.8rem;
+            }
+
+            /* right panel typography */
+            .logo-area i {
+                font-size: 2rem;
+            }
+
+            .logo-area span {
+                font-size: 1.5rem;
+            }
+
+            .login-header h3 {
+                font-size: 1.6rem;
+            }
+
+            .login-header p {
+                font-size: 0.9rem;
+            }
+
+            .input-group label {
+                font-size: 0.9rem;
+            }
+
+            .input-wrapper {
+                padding: 0.1rem 1rem;
+            }
+
+            .input-wrapper input {
+                padding: 0.65rem 0.2rem;
+                font-size: 0.95rem;
+            }
+
+            .password-info ul {
+                gap: 0.6rem 1rem;
+            }
+
+            .password-info li {
+                font-size: 0.85rem;
+            }
+
+            .btn-login {
+                font-size: 1.2rem;
+                padding: 0.9rem;
+                box-shadow: 0 6px 0 #0c142b, 0 4px 12px #14224480;
+            }
+
+            .extra-links {
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .member-signup {
+                font-size: 0.9rem;
+            }
+
+            #errorMsg {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media screen and (max-width: 380px) {
+            .info-header {
+                flex-wrap: wrap;
+            }
+
+            .feature-item {
+                flex-wrap: wrap;
+            }
+
+            .info-footer {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .login-header h3 {
+                font-size: 1.4rem;
+            }
+
+            .password-info ul {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .extra-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* tiny landscape adjustments */
+        @media screen and (max-height: 600px) and (orientation: landscape) {
+            .info-panel {
+                padding: 1rem 1.2rem;
+            }
+            .feature-grid {
+                display: none;          /* hide less essential content to save space */
+            }
+            .testimonial {
+                display: none;
+            }
+            .info-footer {
+                margin-top: 0.5rem;
+                padding-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <!-- LEFT INFO PANEL -->
+    <div class="info-panel">
+        <div>
+            <div class="info-header">
+                <i class="fas fa-store-alt"></i>
+                <h2>MarketNest</h2>
+            </div>
+            <div class="info-badge">
+                <i class="fas fa-shield-alt"></i>  buyer protection · secure checkout
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="fas fa-truck-fast"></i>
+                    <p><strong>free shipping</strong> on orders above ₹499 · 2‑day delivery</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-rotate-left"></i>
+                    <p><strong>15 days easy return</strong> · no questions asked</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                    <p><strong>pay later / EMI</strong> · 1M+ happy customers</p>
+                </div>
+            </div>
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>“ ordered a smartwatch at 10 PM, arrived next noon! secure payment & real‑time tracking. ”</p>
+                <div style="display: flex; justify-content: space-between; color: #c7b5ff;">
+                    <span>— Priya, Chennai</span>
+                    <span><i class="fas fa-star" style="color: gold;"></i> 4.8</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 2rem; margin-top: 2rem; font-size: 1rem;">
+                <span><i class="fas fa-headset"></i> 24/7 support</span>
+                <span><i class="fas fa-tag"></i> extra 10% off on first order</span>
+            </div>
+        </div>
+        <div class="info-footer">
+            <span><i class="fas fa-check-circle"></i> 5 lakh+ products</span>
+            <span><i class="fas fa-credit-card"></i> visa / upi / rupay</span>
+        </div>
+    </div>
+
+    <!-- RIGHT LOGIN PANEL (with name + phone) -->
+    <div class="login-panel">
+        <div class="logo-area">
+            <i class="fas fa-bag-shopping"></i>
+            <span>shop@nest</span>
+        </div>
+
+        <div class="login-header">
+            <h3>Welcome back</h3>
+            <p>secure login • fill name & phone for faster checkout</p>
+        </div>
+
+        <!-- NAME FIELD -->
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> Full name</label>
+            <div class="input-wrapper">
+                <i class="far fa-id-card"></i>
+                <input type="text" id="nameInput" placeholder="e.g., Rajesh Kumar" value="Rajesh Kumar">
+            </div>
+        </div>
+
+        <!-- PHONE NUMBER FIELD -->
+        <div class="input-group">
+            <label><i class="fas fa-phone-alt"></i> Phone number</label>
+            <div class="input-wrapper">
+                <i class="fas fa-mobile-alt"></i>
+                <input type="tel" id="phoneInput" placeholder="9876543210" value="9876543210" maxlength="10">
+            </div>
+        </div>
+
+        <!-- EMAIL FIELD -->
+        <div class="input-group">
+            <label><i class="fas fa-envelope"></i> Email address</label>
+            <div class="input-wrapper">
+                <i class="far fa-envelope"></i>
+                <input type="email" id="emailInput" placeholder="your@email.com" value="test@store.com">
+            </div>
+        </div>
+
+        <!-- PASSWORD FIELD -->
+        <div class="input-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <div class="input-wrapper">
+                <i class="fas fa-key"></i>
+                <input type="password" id="passwordInput" placeholder="········" value="Test@123">
+                <span class="show-password" id="togglePasswordBtn"><i class="far fa-eye" id="eyeIcon"></i></span>
+            </div>
+            <div id="errorMsg"></div>
+        </div>
+
+        <!-- PASSWORD REQUIREMENTS -->
+        <div class="password-info">
+            <p><i class="fas fa-shield-halved"></i> password must contain:</p>
+            <ul>
+                <li id="reqUpper"><i class="far fa-circle"></i> 1 uppercase</li>
+                <li id="reqSpecial"><i class="far fa-circle"></i> 1 special symbol</li>
+                <li id="reqNumber"><i class="far fa-circle"></i> 3 numbers</li>
+                <li id="reqLength"><i class="far fa-circle"></i> max 10 characters</li>
+            </ul>
+            <p style="font-size:0.85rem; margin-top: 0.5rem; color: #316e3f;"><i class="fas fa-info-circle"></i> example: Test@123 (9 chars, upper, special, 3 digits)</p>
+        </div>
+
+        <!-- REMEMBER & FORGOT -->
+        <div style="display: flex; justify-content: space-between; margin: 0.2rem 0 0.5rem;">
+            <label style="display: flex; align-items: center; gap:0.4rem; color:#333e64;">
+                <input type="checkbox"> keep me signed in
+            </label>
+            <a href="#">forgot?</a>
+        </div>
+
+        <button class="btn-login" id="loginBtn"><i class="fas fa-right-to-bracket"></i> Login securely</button>
+
+        <div class="member-signup">
+            new to MarketNest? <a href="#">create account</a> — get ₹100 off
+        </div>
+
+        <hr>
+        <div class="extra-links">
+            <span><i class="fas fa-shield"></i> insured payment</span>
+            <span><i class="fas fa-lock"></i> SSL secure</span>
+            <span><i class="fas fa-circle-check"></i> 2FA ready</span>
+        </div>
+        <div style="text-align: center; margin-top: 1rem; color: #5a6b96; font-size:0.9rem;">
+            <i class="fas fa-gift"></i>  today's deal: 30% off on electronics
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const nameInput = document.getElementById('nameInput');
+        const phoneInput = document.getElementById('phoneInput');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const toggleBtn = document.getElementById('togglePasswordBtn');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        const reqUpper = document.getElementById('reqUpper');
+        const reqSpecial = document.getElementById('reqSpecial');
+        const reqNumber = document.getElementById('reqNumber');
+        const reqLength = document.getElementById('reqLength');
+
+        // toggle password visibility
+        toggleBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.classList.toggle('fa-eye');
+            eyeIcon.classList.toggle('fa-eye-slash');
+        });
+
+        function validatePassword() {
+            const pwd = passwordInput.value;
+            const hasUpper = /[A-Z]/.test(pwd);
+            const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pwd);
+            const digits = (pwd.match(/[0-9]/g) || []).length;
+            const hasThreeNumbers = digits >= 3;
+            const validLength = pwd.length <= 10;
+
+            updateReq(reqUpper, hasUpper);
+            updateReq(reqSpecial, hasSpecial);
+            updateReq(reqNumber, hasThreeNumbers);
+            updateReq(reqLength, validLength);
+
+            return hasUpper && hasSpecial && hasThreeNumbers && validLength;
+        }
+
+        function updateReq(element, condition) {
+            const icon = element.querySelector('i');
+            if (condition) {
+                icon.classList.remove('fa-circle', 'far');
+                icon.classList.add('fa-check-circle', 'fas');
+                icon.style.color = '#2a7a2a';
+            } else {
+                icon.classList.remove('fa-check-circle', 'fas');
+                icon.classList.add('fa-circle', 'far');
+                icon.style.color = '#b13e3e';
+            }
+        }
+
+        passwordInput.addEventListener('input', validatePassword);
+        window.addEventListener('load', validatePassword);
+
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const email = emailInput.value.trim();
+            const pwd = passwordInput.value;
+
+            if (name === '') {
+                errorMsg.innerText = '❌ please enter your full name';
+                errorMsg.style.color = '#c53b3b';
+                return;
+            }
+
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length !== 10) {
+                errorMsg.innerText = '❌ phone number must be exactly 10 digits';
+                errorMsg.style.color = '#c53b3b';
+                return;
+            }
+            if (!/^\d{10}$/.test(phoneDigits)) {
+                errorMsg.innerText = '❌ phone number should contain only digits';
+                return;
+            }
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            if (!emailValid) {
+                errorMsg.innerText = '❌ enter a valid email address (e.g., name@domain.com)';
+                errorMsg.style.color = '#c53b3b';
+                return;
+            }
+
+            const pwdValid = validatePassword();
+            if (!pwdValid) {
+                errorMsg.innerText = '❌ password does not meet the security requirements';
+                errorMsg.style.color = '#c53b3b';
+                return;
+            }
+
+            errorMsg.innerHTML = '✅ Login successful! (demo)';
+            errorMsg.style.color = '#227722';
+            alert(`Demo login: welcome ${name} (${phone})\nCredentials accepted. (no backend)`);
+
+            setTimeout(() => {
+                errorMsg.innerHTML = '';
+            }, 3000);
+        });
+
+        [nameInput, phoneInput, emailInput, passwordInput].forEach(field => {
+            field.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') loginBtn.click();
+            });
+        });
+
+        validatePassword();
+    })();
+</script>
+</body>
+</html>
